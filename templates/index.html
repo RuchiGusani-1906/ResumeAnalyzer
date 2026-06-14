@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Analyser - Home</title>
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="h1-home-margin">AI Interview Analyser</h1>
+        <p>Optimize your application workflow. Scan your resume for ATS optimization, receive detailed feedback, and
+            face simulated technical assessments tailored to your target field.</p>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data" class="form-container">
+
+            <div class="form-group">
+                <label for="job_role" class="form-label">1. Target Job Field</label>
+                <select name="job_role" id="job_role" required class="form-select">
+                    <option value="">-- Select Job Field --</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="Data Scientist">Data Scientist</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Web Developer">Web Developer</option>
+                    <option value="App Developer">App Developer</option>
+                    <option value="AI/ML Developer">AI/ML Developer</option>
+                    <option value="Cybersecurity Specialist">Cybersecurity Specialist</option>
+                    <option value="DevOps Engineer">DevOps Engineer</option>
+                    <option value="Cloud Architect">Cloud Architect</option>
+                    <option value="UI/UX Designer">UI/UX Designer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">2. Upload Resume (PDF Only)</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" name="resume" id="resume" accept=".pdf" required>
+                    <div class="file-upload-overlay">
+                        <i class="fa-solid fa-file-pdf file-upload-icon"></i>
+                        <span id="file-label-text" class="file-upload-text">Click to browse or drag PDF here</span>
+                    </div>
+                </div>
+            </div>
+
+            <input type="hidden" name="use_demo" id="use-demo-input" value="false">
+
+            <button type="submit">
+                <i class="fa-solid fa-wand-magic-sparkles mr-8"></i> Analyze & Start Interview
+            </button>
+
+            <div class="demo-link-container">
+                <a href="#" id="use-demo-link" class="demo-link">Or use a Sample Demo Resume instead</a>
+            </div>
+        </form>
+
+        <!-- Trust and Security Badges -->
+        <div class="trust-badges-container">
+            <span class="trust-badge-item"><i class="fa-solid fa-shield-halved"></i> Privacy Guaranteed (PDFs auto-deleted)</span>
+            <span class="trust-badge-divider">&bull;</span>
+            <span class="trust-badge-item"><i class="fa-solid fa-lock"></i> Secure Parsing Engine</span>
+            <span class="trust-badge-divider">&bull;</span>
+            <span class="trust-badge-item"><i class="fa-solid fa-circle-check"></i> 100% Free Baseline Assessment</span>
+        </div>
+
+        <!-- Social Proof Testimonials Carousel -->
+        <div class="section-container">
+            <h2 class="section-heading">Trusted by Developers Globally</h2>
+
+            <div class="carousel-container testimonials-carousel" id="review-carousel">
+                <!-- Carousel Arrows -->
+                <button type="button" class="carousel-btn carousel-prev" onclick="prevSlide()">
+                    <i class="fa-solid fa-chevron-left fs-14"></i>
+                </button>
+                <button type="button" class="carousel-btn carousel-next" onclick="nextSlide()">
+                    <i class="fa-solid fa-chevron-right fs-14"></i>
+                </button>
+
+                <div class="carousel-track-container">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Review Card 1 -->
+                        <div class="carousel-slide">
+                            <div class="testimonial-card-wrapper">
+                                <div>
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-user">
+                                            <div class="testimonial-avatar avatar-blue">A</div>
+                                            <div>
+                                                <strong class="testimonial-name">Amit Sharma</strong>
+                                                <span class="testimonial-title">Software Engineer</span>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="testimonial-text">
+                                        "The resume analysis pointed out exactly which DevOps tools were missing from my
+                                        experience headers. Taking the quiz helped me mock actual technical interviews."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review Card 2 -->
+                        <div class="carousel-slide">
+                            <div class="testimonial-card-wrapper">
+                                <div>
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-user">
+                                            <div class="testimonial-avatar avatar-cyan">S</div>
+                                            <div>
+                                                <strong class="testimonial-name">Sarah Jenkins</strong>
+                                                <span class="testimonial-title">Data Analyst</span>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="testimonial-text">
+                                        "The dynamic questions match the ATS score perfectly. If you get a lower score,
+                                        the Easy questions help rebuild core statistical topics. Recommended!"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review Card 3 -->
+                        <div class="carousel-slide">
+                            <div class="testimonial-card-wrapper">
+                                <div>
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-user">
+                                            <div class="testimonial-avatar avatar-green">C</div>
+                                            <div>
+                                                <strong class="testimonial-name">Carlos Mendez</strong>
+                                                <span class="testimonial-title">DevOps Lead at CloudSoft</span>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star-half-stroke"></i>
+                                        </div>
+                                    </div>
+                                    <p class="testimonial-text">
+                                        "We use this tool to screen candidates before sending coding assignments. The
+                                        missing header check is extremely accurate for standard layouts."</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review Card 4 -->
+                        <div class="carousel-slide">
+                            <div class="testimonial-card-wrapper">
+                                <div>
+                                    <div class="testimonial-header">
+                                        <div class="testimonial-user">
+                                            <div class="testimonial-avatar avatar-purple">P</div>
+                                            <div>
+                                                <strong class="testimonial-name">Priya Patel</strong>
+                                                <span class="testimonial-title">UI/UX Designer</span>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-rating">
+                                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                                class="fa-solid fa-star"></i>
+                                        </div>
+                                    </div>
+                                    <p class="testimonial-text">
+                                        "The dynamic keyword parsing flagged design terms like typography and visual
+                                        hierarchy that I'd forgotten to highlight. A major job search help."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="carousel-dots" id="carousel-dots-container">
+                    <span class="carousel-dot active" onclick="goToSlide(0)"></span>
+                    <span class="carousel-dot" onclick="goToSlide(1)"></span>
+                    <span class="carousel-dot" onclick="goToSlide(2)"></span>
+                    <span class="carousel-dot" onclick="goToSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SaaS Pricing Plans -->
+        <div class="section-container">
+            <h2 class="section-heading">SaaS Pricing & Plans</h2>
+            <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <h3 class="pricing-title">Basic Assessment</h3>
+                    <div class="pricing-value">Free <span class="pricing-period">/ always</span></div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item pricing-item-free">
+                            <i class="fa-solid fa-circle-check"></i> 3 Resume ATS scans / day
+                        </li>
+                        <li class="pricing-item pricing-item-free">
+                            <i class="fa-solid fa-circle-check"></i> Standard 5-Question Quiz
+                        </li>
+                        <li class="pricing-item pricing-item-free">
+                            <i class="fa-solid fa-circle-check"></i> Dynamic difficulty scaling
+                        </li>
+                    </ul>
+                    <span class="pricing-status-label">Current Active Plan</span>
+                </div>
+                <!-- Pro Lifetime Plan -->
+                <div class="pricing-card-featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <h3 class="pricing-title">Professional Pro</h3>
+                    <div class="pricing-value">$29 <span class="pricing-period">/ lifetime</span></div>
+                    <ul class="pricing-list">
+                        <li class="pricing-item pricing-item-pro">
+                            <i class="fa-solid fa-circle-check"></i> Unlimited ATS scans & analysis
+                        </li>
+                        <li class="pricing-item pricing-item-pro">
+                            <i class="fa-solid fa-circle-check"></i> PDF Report generation & exports
+                        </li>
+                        <li class="pricing-item pricing-item-pro">
+                            <i class="fa-solid fa-circle-check"></i> Priority course recommendation routing
+                        </li>
+                    </ul>
+                    <a href="#"
+                        onclick="alert('Pricing simulation: payment gateway integration is a premium Pro feature!')"
+                        class="pricing-button">Upgrade to Pro</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text-secondary">Powered by Advanced AI Assessment &bull;
+                &copy; 2026 AI Interview Analyser</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple listener to update file input text upon selection
+        const fileInput = document.getElementById('resume');
+        const fileLabel = document.getElementById('file-label-text');
+
+        fileInput.addEventListener('change', (e) => {
+            if (fileInput.files.length > 0) {
+                fileLabel.textContent = fileInput.files[0].name;
+                fileLabel.style.color = '#4ade80';
+            } else {
+                fileLabel.textContent = "Click to browse or drag PDF here";
+                fileLabel.style.color = '#cbd5e1';
+            }
+        });
+
+        // Demo Resume trigger handler
+        const demoLink = document.getElementById('use-demo-link');
+        const demoInput = document.getElementById('use-demo-input');
+        const jobRoleSelect = document.getElementById('job_role');
+        const form = document.querySelector('form');
+
+        demoLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (jobRoleSelect.value === "") {
+                alert("Please select a Target Job Field first!");
+                return;
+            }
+            demoInput.value = "true";
+            fileInput.removeAttribute('required');
+            form.submit();
+        });
+
+        // Reviews Carousel Controller Script
+        let currentIndex = 0;
+        const track = document.getElementById('carousel-track');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const totalSlides = slides.length;
+        let autoScrollInterval;
+
+        function getVisibleSlides() {
+            return window.innerWidth >= 768 ? 2 : 1;
+        }
+
+        function updateCarousel() {
+            const visible = getVisibleSlides();
+            const maxIndex = totalSlides - visible;
+
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+            if (currentIndex < 0) currentIndex = 0;
+
+            const slideWidth = slides[0].clientWidth;
+            track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+
+            // Highlight matching dots
+            dots.forEach((dot, idx) => {
+                if (idx === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            const visible = getVisibleSlides();
+            if (currentIndex < totalSlides - visible) {
+                currentIndex++;
+            } else {
+                currentIndex = 0;
+            }
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+            } else {
+                const visible = getVisibleSlides();
+                currentIndex = totalSlides - visible;
+            }
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+            resetAutoScroll();
+        }
+
+        // Auto-Scroll Loop
+        function startAutoScroll() {
+            autoScrollInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoScroll() {
+            clearInterval(autoScrollInterval);
+        }
+
+        function resetAutoScroll() {
+            stopAutoScroll();
+            startAutoScroll();
+        }
+
+        // Mouse Hover Listeners to Pause Auto-scroll
+        const carouselContainer = document.getElementById('review-carousel');
+        if (carouselContainer) {
+            carouselContainer.addEventListener('mouseenter', stopAutoScroll);
+            carouselContainer.addEventListener('mouseleave', startAutoScroll);
+        }
+
+        // Mobile Touch Gestures Swipe Detection
+        let touchStartX = 0;
+        let touchEndX = 0;
+        if (track) {
+            track.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            track.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleGesture();
+            }, { passive: true });
+        }
+
+        function handleGesture() {
+            if (touchEndX < touchStartX - 55) {
+                nextSlide();
+                resetAutoScroll();
+            }
+            if (touchEndX > touchStartX + 55) {
+                prevSlide();
+                resetAutoScroll();
+            }
+        }
+
+        // Initialize carousel on load
+        window.addEventListener('load', () => {
+            updateCarousel();
+            startAutoScroll();
+        });
+        window.addEventListener('resize', updateCarousel);
+    </script>
+</body>
+
+</html>

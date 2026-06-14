@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Analyser - Resume Analysis</title>
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container container-1000">
+        <div class="responsive-header header-divider-30">
+            <div class="text-left">
+                <span class="header-sub-label-light-blue">Phase 1: Resume Screen</span>
+                <h1 class="header-title-left-large">Resume Analysis Results</h1>
+            </div>
+            <a href="/" class="btn-restart">
+                <i class="fa-solid fa-arrow-left mr-8"></i> Restart
+            </a>
+        </div>
+
+        {% if scanned_pdf_warning %}
+            <div class="alert-banner">
+                <i class="fa-solid fa-circle-exclamation alert-icon"></i>
+                <div class="alert-content">
+                    <strong class="alert-title">Scanned PDF Detected</strong>
+                    We were unable to extract digital text from your PDF file (it appears to be a scanned image or restricted). We have generated a baseline ATS score of 40% with Easy questions for your interview. For a complete analysis, please upload a text-selectable PDF.
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">Target Field</div>
+                <div class="metric-value metric-card-role-title">{{ job_role }}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">ATS Match Score</div>
+                <div class="metric-value">{{ ats_score }}%</div>
+                <div class="metric-status {% if ats_score >= 75 %}metric-status-success{% elif ats_score >= 50 %}metric-status-warning{% else %}metric-status-danger{% endif %}">
+                    {{ ats_status }}
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">ML Predicted Role</div>
+                <div class="metric-value metric-card-predicted-title">{{ category }}</div>
+            </div>
+        </div>
+
+        <!-- ATS Progress Bar -->
+        <div class="progress-container-medium">
+            <div class="progress-bar-ats" id="ats-progress-bar"></div>
+        </div>
+
+        <div class="analysis-results-grid">
+            
+            <!-- Good & Bad Things -->
+            <div>
+                <h2 class="analysis-section-heading">
+                    <i class="fa-solid fa-list-check text-light-blue"></i> Resume Health Evaluation
+                </h2>
+                <div class="badge-list">
+                    {% for gp in good_points %}
+                        <div class="badge-item good">
+                            <i class="fa-solid fa-circle-check badge-icon text-green"></i>
+                            <span>{{ gp }}</span>
+                        </div>
+                    {% endfor %}
+                    {% for bp in bad_points %}
+                        <div class="badge-item bad">
+                            <i class="fa-solid fa-triangle-exclamation badge-icon text-red"></i>
+                            <span>{{ bp }}</span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Core Skills Check -->
+            <div>
+                <h2 class="analysis-section-heading">
+                    <i class="fa-solid fa-tags text-light-blue"></i> Skillset Keyword Density
+                </h2>
+                
+                <div class="mt-15">
+                    <h3 class="skills-subtitle skills-subtitle-detected">Detected Skills</h3>
+                    <div class="skills-flex-container">
+                        {% for skill in found_skills %}
+                            <span class="skill-badge skill-badge-detected">
+                                <i class="fa-solid fa-check mr-5"></i> {{ skill }}
+                            </span>
+                        {% else %}
+                            <span class="skill-badge-empty">No core role-specific keywords detected in your resume.</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="mt-25">
+                    <h3 class="skills-subtitle skills-subtitle-missing">Missing Critical Keywords</h3>
+                    <div class="skills-flex-container">
+                        {% for skill in missing_skills %}
+                            <span class="skill-badge skill-badge-missing">
+                                <i class="fa-solid fa-plus mr-5"></i> {{ skill }}
+                            </span>
+                        {% else %}
+                            <span class="skill-badge-all-matched"><i class="fa-solid fa-star mr-5"></i> Outstanding! All expected core role keywords were matched.</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cta-card">
+            <h3 class="cta-title">Next Phase: Interactive AI Technical Assessment</h3>
+            <p class="cta-desc">We have generated 5 custom <strong>{{ difficulty | upper }}</strong> questions based on your ATS score ({{ ats_score }}%). Test your core domain knowledge in a simulated technical assessment environment.</p>
+            <a href="/interview" class="cta-btn">
+                <i class="fa-solid fa-graduation-cap mr-8"></i> Start Technical Assessment
+            </a>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text-secondary">AI Interview Analyser &bull; Step 1 of 3 &bull; &copy; 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Set progress bar width dynamically to avoid IDE style syntax warnings
+        document.getElementById('ats-progress-bar').style.width = "{{ ats_score }}%";
+    </script>
+</body>
+</html>

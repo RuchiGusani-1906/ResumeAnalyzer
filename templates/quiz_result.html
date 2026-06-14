@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interview Analyser - Assessment Result</title>
+    <!-- Google Fonts Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container container-1000">
+        <div class="responsive-header header-divider-30">
+            <div class="text-left">
+                <span class="header-sub-label-green">Phase 3: Final Assessment Report</span>
+                <h1 class="header-title-left-large">AI Candidate Evaluation</h1>
+            </div>
+            <a href="/" class="btn-scan-new">
+                <i class="fa-solid fa-rotate-right mr-5"></i> Scan New Candidate
+            </a>
+        </div>
+
+        <!-- Metric Dashboard Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-label">1. Resume ATS Score</div>
+                <div class="metric-value">{{ ats_score }}%</div>
+                <div class="metric-status metric-status-info">{{ ats_status }}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">2. Technical Quiz Score</div>
+                <div class="metric-value text-correct-green">{{ quiz_score }}%</div>
+                <div class="metric-status metric-status-correct">
+                    {{ correct_count }} / {{ total_questions }} Correct
+                </div>
+            </div>
+        </div>
+
+        <!-- Overall Verdict Card -->
+        <div class="verdict-card">
+            <div class="verdict-header">
+                <div class="verdict-icon-container {% if status_color == 'success' %}verdict-icon-success{% elif status_color == 'warning' %}verdict-icon-warning{% else %}verdict-icon-danger{% endif %}">
+                    {% if status_color == 'success' %}
+                        <i class="fa-solid fa-circle-check text-green"></i>
+                    {% elif status_color == 'warning' %}
+                        <i class="fa-solid fa-triangle-exclamation text-yellow"></i>
+                    {% else %}
+                        <i class="fa-solid fa-circle-xmark text-red"></i>
+                    {% endif %}
+                </div>
+                <div class="verdict-meta-container">
+                    <span class="verdict-score-label">Combined Overall Index: {{ overall_score }}%</span>
+                    <h2 class="verdict-title">Verdict: {{ verdict }}</h2>
+                </div>
+            </div>
+            <p class="verdict-desc">
+                This combined assessment evaluates resume structural health, keyword suitability, and technical domain knowledge matching your chosen field of <strong>{{ job_role }}</strong>. The overall score represents a balanced 50% Resume ATS Score + 50% Technical Assessment Score.
+            </p>
+        </div>
+
+        <!-- Featured Recommendation Box -->
+        {% if suggest_course %}
+            <div class="course-card featured-recommendation-card">
+                <div class="featured-recommendation-badge">
+                    <i class="fa-solid fa-star"></i> Featured Recommendation
+                </div>
+                <div class="featured-recommendation-content">
+                    <span class="featured-recommendation-label">
+                        Target Field: {{ job_role }}
+                    </span>
+                    <div class="course-title featured-recommendation-title">
+                        {{ suggest_course.title }}
+                    </div>
+                    
+                    <!-- Clear Reasoning Text -->
+                    <div class="featured-recommendation-reasoning">
+                        <i class="fa-solid fa-circle-info text-cyan mr-6"></i>
+                        {% if quiz_score < 60 %}
+                            Your technical quiz score is <strong>{{ quiz_score }}%</strong>, indicating some key concept gaps. We highly recommend completing this free resource to rebuild your foundational knowledge and boost your domain alignment.
+                        {% else %}
+                            You achieved a passing score of <strong>{{ quiz_score }}%</strong>! To continue refining your advanced expertise, master design patterns, and stand out in the hiring pool, we recommend using this resource to keep your skills sharp.
+                        {% endif %}
+                    </div>
+                    
+                    <p class="featured-recommendation-desc">
+                        {{ suggest_course.description }}
+                    </p>
+                    
+                    <a href="{{ suggest_course.url }}" target="_blank" class="course-btn button featured-recommendation-btn">
+                        <i class="fa-solid fa-graduation-cap"></i> Access Recommended Course Link <i class="fa-solid fa-arrow-up-right-from-square fs-11"></i>
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Good/Bad Resume details -->
+        <div class="text-left mb-40">
+            <h2 class="analysis-section-heading">
+                <i class="fa-solid fa-shield-halved text-light-blue"></i> Resume Strengths & Weaknesses
+            </h2>
+            <div class="badge-list mt-15">
+                {% for gp in good_points %}
+                    <div class="badge-item good">
+                        <i class="fa-solid fa-check badge-icon text-green"></i>
+                        <span><strong>Good:</strong> {{ gp }}</span>
+                    </div>
+                {% endfor %}
+                {% for bp in bad_points %}
+                    <div class="badge-item bad">
+                        <i class="fa-solid fa-xmark badge-icon text-red"></i>
+                        <span><strong>Improve:</strong> {{ bp }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Redesigned Detailed QA Review -->
+        <div class="text-left mb-30">
+            <h2 class="analysis-section-heading mb-20">
+                <i class="fa-solid fa-square-poll-vertical text-light-blue"></i> Technical Interview Question Review
+            </h2>
+            
+            {% for res in detailed_results %}
+                <div class="qa-status-row">
+                    <div class="qa-status-label-block">
+                        {% if res.is_correct %}
+                            <span class="qa-status-badge qa-status-badge-correct">✔</span>
+                            <span class="qa-status-title">Question {{ loop.index }} &mdash; Correct</span>
+                        {% else %}
+                            <span class="qa-status-badge qa-status-badge-incorrect">✘</span>
+                            <span class="qa-status-title">Question {{ loop.index }} &mdash; Incorrect</span>
+                        {% endif %}
+                    </div>
+                    {% if not res.is_correct %}
+                        <div class="qa-status-info-block">
+                            <span class="qa-status-prompt">Would you like to view the correct answer?</span>
+                        </div>
+                    {% endif %}
+                </div>
+                {% if not res.is_correct %}
+                    <!-- Expandable content for incorrect questions -->
+                    <div class="qa-details-block">
+                        <details class="qa-details-disclosure">
+                            <summary class="qa-details-summary">
+                                <i class="fa-solid fa-circle-chevron-down fs-12"></i> Reveal Correct Answer & Explanation
+                            </summary>
+                            <div class="qa-details-content-wrapper" onclick="event.stopPropagation();">
+                                <div class="qa-details-question">
+                                    Question: {{ res.question }}
+                                </div>
+                                <div class="qa-details-choice">
+                                    <strong class="text-red">Your Answer:</strong> {{ res.user_answer }}
+                                </div>
+                                <div class="qa-details-choice-correct-container">
+                                    <strong class="text-green">Correct Answer:</strong> {{ res.correct_answer }}
+                                </div>
+                                <div class="qa-details-explanation-block">
+                                    <strong>Explanation:</strong> {{ res.explanation }}
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- Restored Course Hub: Learning Resources Hub -->
+        <div class="section-container">
+            <h2 class="learning-hub-heading">
+                <i class="fa-solid fa-graduation-cap text-light-blue mr-8"></i> Technical Learning Hub
+            </h2>
+            <p class="learning-hub-intro">
+                Boost your skill set. Here is a curated selection of 100% free, high-quality course resources from around the internet to help you master critical technical domains.
+            </p>
+
+            <div class="learning-hub-grid">
+                
+                <!-- Category 1: Web & App Development -->
+                <div class="learning-hub-category-card">
+                    <h3 class="learning-hub-category-title">
+                        <i class="fa-solid fa-code text-blue"></i> Web & App Development
+                    </h3>
+                    <div class="learning-hub-category-list">
+                        {% for role in ['Python Developer', 'Web Developer', 'App Developer'] %}
+                            {% set c = all_courses.get(role) %}
+                            {% if c %}
+                            <div class="learning-hub-course-item">
+                                <div class="learning-hub-course-header">
+                                    <span class="learning-hub-course-role-badge learning-hub-course-role-badge-web">{{ role }}</span>
+                                    <a href="{{ c.url }}" target="_blank" class="learning-hub-course-link">
+                                        Start <i class="fa-solid fa-up-right-from-square fs-9"></i>
+                                    </a>
+                                </div>
+                                <strong class="learning-hub-course-title">{{ c.title }}</strong>
+                                <span class="learning-hub-course-desc">{{ c.description }}</span>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Category 2: Data Science & AI/ML -->
+                <div class="learning-hub-category-card">
+                    <h3 class="learning-hub-category-title">
+                        <i class="fa-solid fa-brain text-cyan"></i> Data Science & AI/ML
+                    </h3>
+                    <div class="learning-hub-category-list">
+                        {% for role in ['Data Scientist', 'Data Analyst', 'AI/ML Developer'] %}
+                            {% set c = all_courses.get(role) %}
+                            {% if c %}
+                            <div class="learning-hub-course-item">
+                                <div class="learning-hub-course-header">
+                                    <span class="learning-hub-course-role-badge learning-hub-course-role-badge-data">{{ role }}</span>
+                                    <a href="{{ c.url }}" target="_blank" class="learning-hub-course-link">
+                                        Start <i class="fa-solid fa-up-right-from-square fs-9"></i>
+                                    </a>
+                                </div>
+                                <strong class="learning-hub-course-title">{{ c.title }}</strong>
+                                <span class="learning-hub-course-desc">{{ c.description }}</span>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Category 3: Operations & Security -->
+                <div class="learning-hub-category-card">
+                    <h3 class="learning-hub-category-title">
+                        <i class="fa-solid fa-server text-green"></i> Operations & Security
+                    </h3>
+                    <div class="learning-hub-category-list">
+                        {% for role in ['Cloud Architect', 'DevOps Engineer', 'Cybersecurity Specialist'] %}
+                            {% set c = all_courses.get(role) %}
+                            {% if c %}
+                            <div class="learning-hub-course-item">
+                                <div class="learning-hub-course-header">
+                                    <span class="learning-hub-course-role-badge learning-hub-course-role-badge-ops">{{ role }}</span>
+                                    <a href="{{ c.url }}" target="_blank" class="learning-hub-course-link">
+                                        Start <i class="fa-solid fa-up-right-from-square fs-9"></i>
+                                    </a>
+                                </div>
+                                <strong class="learning-hub-course-title">{{ c.title }}</strong>
+                                <span class="learning-hub-course-desc">{{ c.description }}</span>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Category 4: Design & Product -->
+                <div class="learning-hub-category-card">
+                    <h3 class="learning-hub-category-title">
+                        <i class="fa-solid fa-palette text-purple"></i> Design & Product
+                    </h3>
+                    <div class="learning-hub-category-list">
+                        {% for role in ['UI/UX Designer'] %}
+                            {% set c = all_courses.get(role) %}
+                            {% if c %}
+                            <div class="learning-hub-course-item">
+                                <div class="learning-hub-course-header">
+                                    <span class="learning-hub-course-role-badge learning-hub-course-role-badge-design">{{ role }}</span>
+                                    <a href="{{ c.url }}" target="_blank" class="learning-hub-course-link">
+                                        Start <i class="fa-solid fa-up-right-from-square fs-9"></i>
+                                    </a>
+                                </div>
+                                <strong class="learning-hub-course-title">{{ c.title }}</strong>
+                                <span class="learning-hub-course-desc">{{ c.description }}</span>
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text-secondary">AI Interview Analyser &bull; Step 3 of 3 &bull; &copy; 2026</p>
+        </div>
+    </div>
+
+</body>
+</html>
