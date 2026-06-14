@@ -78,18 +78,6 @@ Open your browser and navigate to `http://127.0.0.1:5000/`.
 
 ---
 
-## 📸 Screenshots
-
-*(Add your application screenshots here once deployed)*
-
-### Home Page
-![Home Page Placeholder](static/images/screenshot_home.png)
-
-### Assessment & Scorecard
-![Scorecard Placeholder](static/images/screenshot_scorecard.png)
-
----
-
 ## 📄 License
 
 This project is licensed under the MIT License. Feel free to use and modify it for your personal or commercial applications.
